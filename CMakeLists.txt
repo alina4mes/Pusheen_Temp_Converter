@@ -17,6 +17,14 @@ qt6_add_resources(RESOURCES resources.qrc)
 
 add_executable(TemperatureConverter
         main.cpp
+        mainwindow.h
+        mainwindow.cpp
+        converter.h
+        converter.cpp
+        validator.h
+        validator.cpp
+        clothing.h
+        clothing.cpp
         ${RESOURCES}
 )
 
