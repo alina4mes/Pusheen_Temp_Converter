@@ -1,0 +1,30 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/kot_pusheen2.png</file>
+        <file>resources/clothing.json</file>
+        <file>resources/clothes/winter_coat.png</file>
+        <file>resources/clothes/jeans.png</file>
+        <file>resources/clothes/sweater.png</file>
+        <file>resources/clothes/jacket.png</file>
+        <file>resources/clothes/tshirt.png</file>
+        <file>resources/clothes/skirt.png</file>
+        <file>resources/clothes/tank_top.png</file>
+        <file>resources/clothes/winter_hat.png</file>
+        <file>resources/clothes/scarf.png</file>
+        <file>resources/clothes/sunglasses.png</file>
+        <file>resources/clothes/boots.png</file>
+        <file>resources/clothes/sneakers.png</file>
+        <file>resources/clothes/sandals.png</file>
+        <file>resources/clothes/beret.png</file>
+        <file>resources/clothes/long_johns.png</file>
+        <file>resources/clothes/bant.png</file>
+        <file>resources/clothes/bant2.png</file>
+        <file>resources/clothes/jeansblack.png</file>
+        <file>resources/clothes/shorts.png</file>
+        <file>resources/clothes/headphones.png</file>
+        <file>resources/clothes/winter_headphones.png</file>
+        <file>resources/clothes/cool_boots.png</file>
+        <file>resources/clothes/blanket.png</file>
+        <file>resources/clothes/pool.png</file>
+    </qresource>
+</RCC>
