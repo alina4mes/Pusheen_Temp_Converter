@@ -227,6 +227,21 @@ void MainWindow::setFieldText(QLineEdit* edit, const QString& text) {
     edit->blockSignals(wasBlocked);
 }
 
+bool MainWindow::validateAndReport(const QString& text, double& value,
+                                   const QString& scale) {
+    const Validator::Result result = Validator::checkTemperature(text, value, scale);
+
+    // Пустое поле и корректный ввод — ошибок нет, ничего не показываем
+    if (result == Validator::Result::Valid || result == Validator::Result::Empty) {
+        return result == Validator::Result::Valid;
+    }
+
+    // Показываем модальное окно с понятным сообщением об ошибке
+    QMessageBox::warning(this, QStringLiteral("Ошибка ввода"),
+                         Validator::errorMessage(result, scale));
+    return false;
+}
+
 // ==================== Логика конвертации ====================
 
 void MainWindow::updateFromScale(double value, const QString& scale) {
@@ -275,8 +290,9 @@ void MainWindow::onCelsiusChanged(const QString& text) {
         return;
     }
 
-    // Валидация: число и не ниже абсолютного нуля
-    if (!Validator::validateTemperature(text, value, QStringLiteral("Celsius"))) {
+    // Валидация: число и не ниже абсолютного нуля.
+    // При ошибке показываем QMessageBox с понятным сообщением
+    if (!validateAndReport(text, value, QStringLiteral("Celsius"))) {
         return; // Некорректный ввод игнорируем, старые значения остаются
     }
 
@@ -301,7 +317,8 @@ void MainWindow::onFahrenheitChanged(const QString& text) {
         return;
     }
 
-    if (!Validator::validateTemperature(text, value, QStringLiteral("Fahrenheit"))) {
+    // Валидация с выводом сообщения об ошибке при некорректном вводе
+    if (!validateAndReport(text, value, QStringLiteral("Fahrenheit"))) {
         return;
     }
 
@@ -327,7 +344,8 @@ void MainWindow::onKelvinChanged(const QString& text) {
         return;
     }
 
-    if (!Validator::validateTemperature(text, value, QStringLiteral("Kelvin"))) {
+    // Валидация с выводом сообщения об ошибке при некорректном вводе
+    if (!validateAndReport(text, value, QStringLiteral("Kelvin"))) {
         return;
     }
 

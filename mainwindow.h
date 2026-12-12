@@ -70,6 +70,10 @@ private:
     void setFieldText(QLineEdit* edit, const QString& text);
     void clearAllFieldsExcept(const QList<QLineEdit*>& keep);
 
+    // Проверка ввода + показ сообщения об ошибке (если она есть).
+    // Возвращает true, если значение корректно и можно продолжать конвертацию.
+    bool validateAndReport(const QString& text, double& value, const QString& scale);
+
     void updateEquipmentSlots(double celsius);
     void updateCatImage();
 };

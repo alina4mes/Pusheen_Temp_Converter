@@ -41,3 +41,13 @@ bool Converter::isBelowAbsoluteZero(double value, const QString& scale) {
     }
     return false; // Неизвестная шкала — не считаем значение некорректным
 }
+
+double Converter::absoluteZeroForScale(const QString& scale) {
+    if (scale == QLatin1String("Fahrenheit")) {
+        return ABSOLUTE_ZERO_FAHRENHEIT;
+    }
+    if (scale == QLatin1String("Kelvin")) {
+        return ABSOLUTE_ZERO_KELVIN;
+    }
+    return ABSOLUTE_ZERO_CELSIUS; // По умолчанию — шкала Цельсия
+}

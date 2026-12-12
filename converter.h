@@ -105,6 +105,11 @@ public:
     /// Проверка: не ниже ли значение абсолютного нуля для данной шкалы
     /// (допускается малая погрешность округления)
     static bool isBelowAbsoluteZero(double value, const QString& scale);
+
+    /// Абсолютный ноль в пересчёте на выбранную шкалу — используется
+    /// в сообщениях об ошибке, чтобы показать пользователю минимально
+    /// допустимое значение именно для его шкалы
+    static double absoluteZeroForScale(const QString& scale);
 };
 
 #endif // CONVERTER_H
