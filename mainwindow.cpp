@@ -12,6 +12,7 @@
 #include <QColor>
 #include <QMessageBox>
 #include <QTimer>
+#include <QSizePolicy>
 
 // Конструктор
 
@@ -134,6 +135,13 @@ void MainWindow::createUI() {
     // Описание температуры
     tempDescriptionLabel = new QLabel(QStringLiteral("Enter temperature to dress the cat!"));
     tempDescriptionLabel->setAlignment(Qt::AlignCenter);
+    // Фиксированная ширина + перенос строк: длинные описания/ошибки
+    // не растягивают окно и не сдвигают верхние виджеты
+    tempDescriptionLabel->setWordWrap(true);
+    tempDescriptionLabel->setFixedWidth(340);
+    // Высота ограничена сверху (2 строки): смена текста не двигает соседние виджеты
+    tempDescriptionLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Maximum);
+    tempDescriptionLabel->setMaximumHeight(95);
     tempDescriptionLabel->setStyleSheet(
         "QLabel { "
         "  background-color: #FFFFFF; "
