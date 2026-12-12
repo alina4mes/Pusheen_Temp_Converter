@@ -11,6 +11,7 @@
 #include <QPalette>
 #include <QColor>
 #include <QMessageBox>
+#include <QTimer>
 
 // Конструктор
 
@@ -222,6 +223,43 @@ void MainWindow::setFieldText(QLineEdit* edit, const QString& text) {
     edit->blockSignals(wasBlocked);
 }
 
+void MainWindow::showInputError(QLineEdit* edit, Validator::Status status,
+                                const QString& scale) {
+    const QString message = Validator::errorMessage(status, scale);
+    if (message.isEmpty()) return; // Пустое поле / корректный ввод — не ошибка
+
+    // Подсвечиваем поле розовым предупреждением и показываем текст ошибки
+    // в описании под котом (в стиле Pusheen-темы)
+    edit->setStyleSheet(
+        "QLineEdit { "
+        "  color: #2C2C2E; "
+        "  background-color: #FFF0F5; "
+        "  border: 2px solid #FF1493; "
+        "  border-radius: 10px; "
+        "  padding: 8px 12px; "
+        "  font-size: 14px; "
+        "}"
+    );
+    tempDescriptionLabel->setText(message);
+
+    // Через несколько секунд возвращаем обычный стиль поля
+    QTimer::singleShot(2500, edit, [edit]() {
+        edit->setStyleSheet(
+            "QLineEdit { "
+            "  color: #2C2C2E; "
+            "  background-color: #FFFFFF; "
+            "  border: 2px solid #FFB6C1; "
+            "  border-radius: 10px; "
+            "  padding: 8px 12px; "
+            "  font-size: 14px; "
+            "}"
+            "QLineEdit:focus { "
+            "  border: 2px solid #FF1493; "
+            "}"
+        );
+    });
+}
+
 // Логика конвертации
 
 void MainWindow::updateFromScale(double value, const QString& scale) {
@@ -280,8 +318,13 @@ void MainWindow::onCelsiusChanged(const QString& text) {
     }
 
     // Валидация: число и не ниже абсолютного нуля
-    if (!Validator::validateTemperature(text, value, QStringLiteral("Celsius"))) {
-        return; // Некорректный ввод игнорируем, старые значения остаются
+    const Validator::Status status =
+        Validator::checkTemperature(text, value, QStringLiteral("Celsius"));
+    if (status != Validator::Status::Valid) {
+        // Некорректный ввод: показываем сообщение на английском,
+        // старые значения остаются
+        showInputError(celsiusEdit, status, QStringLiteral("Celsius"));
+        return;
     }
 
     isUpdating = true;
@@ -314,7 +357,10 @@ void MainWindow::onFahrenheitChanged(const QString& text) {
         return;
     }
 
-    if (!Validator::validateTemperature(text, value, QStringLiteral("Fahrenheit"))) {
+    const Validator::Status status =
+        Validator::checkTemperature(text, value, QStringLiteral("Fahrenheit"));
+    if (status != Validator::Status::Valid) {
+        showInputError(fahrenheitEdit, status, QStringLiteral("Fahrenheit"));
         return;
     }
 
@@ -349,7 +395,10 @@ void MainWindow::onKelvinChanged(const QString& text) {
         return;
     }
 
-    if (!Validator::validateTemperature(text, value, QStringLiteral("Kelvin"))) {
+    const Validator::Status status =
+        Validator::checkTemperature(text, value, QStringLiteral("Kelvin"));
+    if (status != Validator::Status::Valid) {
+        showInputError(kelvinEdit, status, QStringLiteral("Kelvin"));
         return;
     }
 
