@@ -7,6 +7,7 @@
 
 #include "converter.h"
 #include "clothing.h"
+#include "validator.h"
 
 class QLineEdit;
 class QLabel;
@@ -69,6 +70,9 @@ private:
     void updateFromScale(double value, const QString& scale);
     void setFieldText(QLineEdit* edit, const QString& text);
     void clearAllFieldsExcept(const QList<QLineEdit*>& keep);
+
+    // Реакция на некорректный ввод: подсветка поля + сообщение об ошибке
+    void showInputError(QLineEdit* edit, Validator::Status status, const QString& scale);
 
     void updateEquipmentSlots(double celsius);
     void updateCatImage();
