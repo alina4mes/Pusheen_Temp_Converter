@@ -12,18 +12,13 @@
 #include <QColor>
 #include <QMessageBox>
 
-namespace {
-/// Количество знаков после запятой при отображении конвертированных значений
-constexpr int kDisplayPrecision = 2;
-}
-
-// ==================== Конструктор ====================
+// Конструктор
 
 MainWindow::MainWindow(QWidget* parent) : QWidget(parent) {
     createUI();
 }
 
-// ==================== Построение интерфейса ====================
+// Построение интерфейса
 
 QLineEdit* MainWindow::createStyledLineEdit() {
     QLineEdit* edit = new QLineEdit();
@@ -212,13 +207,13 @@ void MainWindow::createUI() {
 
     mainLayout->addLayout(inputLayout);
 
-    // Подключение сигналов (новый синтаксис Qt5/Qt6 — указатели на методы)
+    // Подключение сигналов
     connect(celsiusEdit, &QLineEdit::textChanged, this, &MainWindow::onCelsiusChanged);
     connect(fahrenheitEdit, &QLineEdit::textChanged, this, &MainWindow::onFahrenheitChanged);
     connect(kelvinEdit, &QLineEdit::textChanged, this, &MainWindow::onKelvinChanged);
 }
 
-// ==================== Вспомогательные методы ====================
+// Вспомогательные методы
 
 void MainWindow::setFieldText(QLineEdit* edit, const QString& text) {
     // Программная установка текста не должна запускать другие слоты textChanged
@@ -227,7 +222,7 @@ void MainWindow::setFieldText(QLineEdit* edit, const QString& text) {
     edit->blockSignals(wasBlocked);
 }
 
-// ==================== Логика конвертации ====================
+// Логика конвертации
 
 void MainWindow::updateFromScale(double value, const QString& scale) {
     // Создаём объект в своей шкале через интерфейс (unique_ptr — без утечек)
@@ -244,19 +239,19 @@ void MainWindow::updateFromScale(double value, const QString& scale) {
     // Заполняем все поля, кроме редактируемого (с блокировкой сигналов)
     if (scale != QLatin1String("Celsius")) {
         setFieldText(celsiusEdit,
-                     QString::number(currentTemp->toCelsius(), 'f', kDisplayPrecision));
+                     QString::number(currentTemp->toCelsius(), 'f', 2));
     }
     if (scale != QLatin1String("Fahrenheit")) {
         setFieldText(fahrenheitEdit,
-                     QString::number(currentTemp->toFahrenheit(), 'f', kDisplayPrecision));
+                     QString::number(currentTemp->toFahrenheit(), 'f', 2));
     }
     if (scale != QLatin1String("Kelvin")) {
         setFieldText(kelvinEdit,
-                     QString::number(currentTemp->toKelvin(), 'f', kDisplayPrecision));
+                     QString::number(currentTemp->toKelvin(), 'f', 2));
     }
 }
 
-// ==================== Слоты обработки ввода ====================
+// Слоты обработки ввода
 
 void MainWindow::onCelsiusChanged(const QString& text) {
     // Защита от рекурсии при программном обновлении полей
@@ -269,8 +264,17 @@ void MainWindow::onCelsiusChanged(const QString& text) {
         isUpdating = true;
         setFieldText(fahrenheitEdit, QString());
         setFieldText(kelvinEdit, QString());
-        currentTemp.reset();
-        updateEquipmentSlots(0.0);
+        currentTemp = nullptr;
+        // Сброс слотов
+        headSlot->clear();
+        bodySlot->clear();
+        legsSlot->clear();
+        feetSlot->clear();
+        accessorySlot->clear();
+        equippedItems.clear();
+        tempDescriptionLabel->setText(QStringLiteral("Enter temperature to dress the cat!"));
+        updateCatImage();
+
         isUpdating = false;
         return;
     }
@@ -295,8 +299,17 @@ void MainWindow::onFahrenheitChanged(const QString& text) {
         isUpdating = true;
         setFieldText(celsiusEdit, QString());
         setFieldText(kelvinEdit, QString());
-        currentTemp.reset();
-        updateEquipmentSlots(0.0);
+        currentTemp = nullptr;
+        // Сброс слотов
+        headSlot->clear();
+        bodySlot->clear();
+        legsSlot->clear();
+        feetSlot->clear();
+        accessorySlot->clear();
+        equippedItems.clear();
+        tempDescriptionLabel->setText(QStringLiteral("Enter temperature to dress the cat!"));
+        updateCatImage();
+
         isUpdating = false;
         return;
     }
@@ -321,8 +334,17 @@ void MainWindow::onKelvinChanged(const QString& text) {
         isUpdating = true;
         setFieldText(celsiusEdit, QString());
         setFieldText(fahrenheitEdit, QString());
-        currentTemp.reset();
-        updateEquipmentSlots(0.0);
+        currentTemp = nullptr;
+        // Сброс слотов
+        headSlot->clear();
+        bodySlot->clear();
+        legsSlot->clear();
+        feetSlot->clear();
+        accessorySlot->clear();
+        equippedItems.clear();
+        tempDescriptionLabel->setText(QStringLiteral("Enter temperature to dress the cat!"));
+        updateCatImage();
+
         isUpdating = false;
         return;
     }
@@ -337,18 +359,16 @@ void MainWindow::onKelvinChanged(const QString& text) {
     isUpdating = false;
 }
 
-// ==================== Одежда и визуализация ====================
+// Одежда и визуализация
 
 void MainWindow::updateEquipmentSlots(double celsius) {
-    // Сбрасываем все слоты экипировки
-    const QList<QLabel*> slotLabels = { headSlot, bodySlot, legsSlot, feetSlot, accessorySlot };
-    for (QLabel* slotLabel : slotLabels) {
-        slotLabel->clear();
-        slotLabel->setToolTip(QString());
-    }
+    headSlot->clear();
+    bodySlot->clear();
+    legsSlot->clear();
+    feetSlot->clear();
+    accessorySlot->clear();
     equippedItems.clear();
 
-    // Обновляем текстовое описание температуры
     tempDescriptionLabel->setText(ClothingManager::getTemperatureDescription(celsius));
 
     // Получаем рекомендованную одежду, отсортированную по приоритету слотов
@@ -371,7 +391,7 @@ void MainWindow::updateEquipmentSlots(double celsius) {
 
         slotLabel->setPixmap(item.pixmap.scaled(70, 70, Qt::KeepAspectRatio,
                                                 Qt::SmoothTransformation));
-        slotLabel->setToolTip(item.name);
+        slotLabel->setToolTip(item.description);
         equippedItems[item.slot] = item;
     }
 

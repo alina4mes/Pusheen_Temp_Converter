@@ -2,290 +2,243 @@
   "clothing": [
     {
       "id": "winter_coat",
-      "name": "Зимнее пальто",
-      "nameEn": "Winter Coat",
+      "name": "Winter Coat",
       "category": "very_cold",
       "minTemp": -50,
       "maxTemp": -10,
       "image": ":/resources/clothes/winter_coat.png",
       "slot": "body",
-      "description": "Тёплое зимнее пальто"
+      "description": "Warm winter coat"
     },
     {
       "id": "sweater",
-      "name": "Свитер",
-      "nameEn": "Sweater",
+      "name": "Sweater",
       "category": "cold",
       "minTemp": -10,
       "maxTemp": 10,
       "image": ":/resources/clothes/sweater.png",
       "slot": "body",
-      "description": "Уютный свитер"
+      "description": "Cozy sweater"
     },
     {
       "id": "jacket",
-      "name": "Куртка",
-      "nameEn": "Jacket",
+      "name": "Jacket",
       "category": "cool",
       "minTemp": 10,
       "maxTemp": 20,
       "image": ":/resources/clothes/jacket.png",
       "slot": "body",
-      "description": "Лёгкая куртка"
+      "description": "Lightweight jacket"
     },
     {
       "id": "tshirt",
-      "name": "Футболка",
-      "nameEn": "T-Shirt",
+      "name": "T-Shirt",
       "category": "warm",
       "minTemp": 20,
       "maxTemp": 30,
       "image": ":/resources/clothes/tshirt.png",
       "slot": "body",
-      "description": "Летняя футболка"
+      "description": "Summer t-shirt"
     },
     {
       "id": "tank_top",
-      "name": "Майка",
-      "nameEn": "Tank Top",
+      "name": "Tank Top",
       "category": "hot",
       "minTemp": 30,
       "maxTemp": 40,
       "image": ":/resources/clothes/tank_top.png",
       "slot": "body",
-      "description": "Лёгкая майка"
+      "description": "Lightweight tank top"
     },
-
-
-
     {
       "id": "long_johns",
-      "name": "Подштанники",
-      "nameEn": "Long Johns",
+      "name": "Long Johns",
       "category": "very_cold",
       "minTemp": -50,
       "maxTemp": -20,
       "image": ":/resources/clothes/long_johns.png",
       "slot": "legs",
-      "description": "Тёплые подштанники"
+      "description": "Warm long johns"
     },
     {
-      "id": "jeansblack",
-      "name": "Джинсы",
-      "nameEn": "Jeans Black",
+      "id": "jeans_black",
+      "name": "Jeans Black",
       "category": "cold",
       "minTemp": -20,
       "maxTemp": 5,
       "image": ":/resources/clothes/jeansblack.png",
       "slot": "legs",
-      "description": "Джинсы теплые"
+      "description": "Warm black jeans"
     },
     {
       "id": "jeans",
-      "name": "Джинсы",
-      "nameEn": "Jeans",
+      "name": "Jeans",
       "category": "cool",
       "minTemp": 5,
       "maxTemp": 20,
       "image": ":/resources/clothes/jeans.png",
       "slot": "legs",
-      "description": "Джинсы осенние"
+      "description": "Cool jeans"
     },
     {
       "id": "shorts",
-      "name": "Шорты",
-      "nameEn": "Shorts",
+      "name": "Shorts",
       "category": "warm",
       "minTemp": 20,
       "maxTemp": 30,
       "image": ":/resources/clothes/shorts.png",
       "slot": "legs",
-      "description": "Спортивные шорты"
+      "description": "Sports shorts"
     },
     {
       "id": "skirt",
-      "name": "Юбка",
-      "nameEn": "Skirt",
+      "name": "Skirt",
       "category": "hot",
       "minTemp": 30,
       "maxTemp": 40,
       "image": ":/resources/clothes/skirt.png",
       "slot": "legs",
-      "description": "Прохлаждающая юбка"
+      "description": "Cooling skirt"
     },
-
-
-
     {
       "id": "winter_hat",
-      "name": "Зимняя шапка",
-      "nameEn": "Winter Hat",
+      "name": "Winter Hat",
       "category": "very_cold",
       "minTemp": -50,
       "maxTemp": -15,
       "image": ":/resources/clothes/winter_hat.png",
       "slot": "head",
-      "description": "Тёплая шапка"
+      "description": "Warm winter hat"
     },
     {
       "id": "winter_headphones",
-      "name": "Зимние наушники",
-      "nameEn": "Winter headphones",
+      "name": "Winter headphones",
       "category": "cold",
       "minTemp": -15,
       "maxTemp": 10,
       "image": ":/resources/clothes/winter_headphones.png",
       "slot": "head",
-      "description": "Зимние наушники"
+      "description": "Winter headphones"
     },
     {
       "id": "beret",
-      "name": "Берет",
-      "nameEn": "Beret",
+      "name": "Beret",
       "category": "cool",
       "minTemp": 10,
       "maxTemp": 20,
       "image": ":/resources/clothes/beret.png",
       "slot": "head",
-      "description": "Красивый берет"
+      "description": "Flirtatious beret"
     },
     {
       "id": "headphones",
-      "name": "Наушники",
-      "nameEn": "Headphones",
+      "name": "Headphones",
       "category": "cool",
       "minTemp": 20,
       "maxTemp": 35,
       "image": ":/resources/clothes/headphones.png",
       "slot": "head",
-      "description": "Крутые наушники"
+      "description": "Popular headpphones"
     },
     {
       "id": "sunglasses",
-      "name": "Солнцезащитные очки",
-      "nameEn": "Sunglasses",
+      "name": "Sunglasses",
       "category": "hot",
       "minTemp": 35,
       "maxTemp": 40,
       "image": ":/resources/clothes/sunglasses.png",
       "slot": "accessory",
-      "description": "Защита от солнца"
+      "description": "Swag sunglasses"
     },
-
-
-
-
-
     {
       "id": "scarf",
-      "name": "Шарф",
-      "nameEn": "Scarf",
+      "name": "Scarf",
       "category": "very_cold",
       "minTemp": -50,
       "maxTemp": -20,
       "image": ":/resources/clothes/scarf.png",
       "slot": "accessory",
-      "description": "Шерстяной шарф"
+      "description": "Woolen scarf"
     },
     {
       "id": "bant",
-      "name": "Бант",
-      "nameEn": "Bant",
+      "name": "Bant",
       "category": "warm",
       "minTemp": 15,
       "maxTemp": 25,
       "image": ":/resources/clothes/bant.png",
       "slot": "accessory",
-      "description": "Фиолетовый бантик"
+      "description": "Purple Bow"
     },
     {
       "id": "bant2",
-      "name": "Бант",
-      "nameEn": "Bant2",
+      "name": "Bant2",
       "category": "warm",
       "minTemp": 25,
       "maxTemp": 30,
       "image": ":/resources/clothes/bant2.png",
       "slot": "accessory",
-      "description": "Красный бантик"
+      "description": "Red Bow"
     },
-
-
-
-
-
     {
       "id": "boots",
-      "name": "Ботинки",
-      "nameEn": "Boots",
+      "name": "Boots",
       "category": "very_cold",
       "minTemp": -50,
       "maxTemp": 0,
       "image": ":/resources/clothes/boots.png",
       "slot": "feet",
-      "description": "Тёплые ботинки"
+      "description": "Warm boots"
     },
     {
       "id": "cool_boots",
-      "name": "Средние ботинки",
-      "nameEn": "Boots",
+      "name": "Cool Boots",
       "category": "cool",
       "minTemp": 0,
       "maxTemp": 20,
       "image": ":/resources/clothes/cool_boots.png",
       "slot": "feet",
-      "description": "Осенние ботинки"
+      "description": "Autumn boots"
     },
     {
       "id": "sneakers",
-      "name": "Кроссовки",
-      "nameEn": "Sneakers",
+      "name": "Sneakers",
       "category": "warm",
       "minTemp": 20,
       "maxTemp": 30,
       "image": ":/resources/clothes/sneakers.png",
       "slot": "feet",
-      "description": "Удобные кроссовки"
+      "description": "Comfortable sneakers"
     },
-
     {
       "id": "sandals",
-      "name": "Сандалии",
-      "nameEn": "Sandals",
+      "name": "Sandals",
       "category": "hot",
       "minTemp": 30,
       "maxTemp": 40,
       "image": ":/resources/clothes/sandals.png",
       "slot": "feet",
-      "description": "Летние сандалии"
+      "description": "Summer sandals"
     },
-
-
-
-
-
-
     {
       "id": "blanket",
-      "name": "Плед",
-      "nameEn": "Blanket",
+      "name": "Blanket",
       "category": "very_cold",
-      "minTemp": -1000000,
+      "minTemp": -273.15,
       "maxTemp": -40,
       "image": ":/resources/clothes/blanket.png",
       "slot": "body",
-      "description": "Очень теплый плед"
+      "description": "A very warm throw"
     },
     {
       "id": "pool",
-      "name": "Бассейн",
-      "nameEn": "Pool",
+      "name": "Pool",
       "category": "very_hot",
       "minTemp": 40,
-      "maxTemp": 100000,
+      "maxTemp": 100,
       "image": ":/resources/clothes/pool.png",
       "slot": "body",
-      "description": "Самый освежающий бассейн"
+      "description": "Swimming in the most refreshing pool"
     }
   ]
 }

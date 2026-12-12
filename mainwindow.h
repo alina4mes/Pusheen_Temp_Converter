@@ -36,7 +36,7 @@ private:
     QLineEdit* fahrenheitEdit = nullptr;
     QLineEdit* kelvinEdit = nullptr;
 
-    // Текущая температура (владение — через unique_ptr, утечки больше нет)
+    // Текущая температура
     std::unique_ptr<ITemperature> currentTemp;
 
     ClothingManager clothingManager;

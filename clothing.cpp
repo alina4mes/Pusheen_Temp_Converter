@@ -29,7 +29,6 @@ bool ClothingManager::loadFromFile(const QString& filePath) {
         ClothingItem item;
         item.id          = obj["id"].toString();
         item.name        = obj["name"].toString();
-        item.nameEn      = obj["nameEn"].toString();
         item.category    = obj["category"].toString();
         item.minTemp     = obj["minTemp"].toDouble();
         item.maxTemp     = obj["maxTemp"].toDouble();
@@ -75,10 +74,11 @@ QList<ClothingItem> ClothingManager::getRecommendedClothing(double celsius) cons
 }
 
 QString ClothingManager::getTemperatureDescription(double celsius) {
-    if (celsius < 0)  return QStringLiteral("Очень холодно");
-    if (celsius < 10) return QStringLiteral("Холодно");
-    if (celsius < 18) return QStringLiteral("Прохладно");
-    if (celsius < 25) return QStringLiteral("Тепло");
-    if (celsius < 35) return QStringLiteral("Жарко");
-    return QStringLiteral("Очень жарко");
+    if (celsius < -15)  return QStringLiteral("Hard frost");
+    if (celsius < -5) return QStringLiteral("Freezing");
+    if (celsius < 10) return QStringLiteral("Cold");
+    if (celsius < 20) return QStringLiteral("Chilly");
+    if (celsius < 27) return QStringLiteral("Warm");
+    if (celsius < 35) return QStringLiteral("Hot");
+    return QStringLiteral("Very hot!");
 }

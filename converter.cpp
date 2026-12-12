@@ -1,6 +1,6 @@
 #include "converter.h"
 
-// ==================== Реализация конвертера (чистая математика) ====================
+// Реализация конвертера
 
 double Converter::celsiusToFahrenheit(double celsius) {
     return Celsius(celsius).toFahrenheit();
@@ -27,7 +27,7 @@ double Converter::kelvinToFahrenheit(double kelvin) {
 }
 
 bool Converter::isBelowAbsoluteZero(double value, const QString& scale) {
-    // Небольшой допуск на погрешность округления (1e-9 градуса достаточно)
+    // Небольшой допуск на погрешность округления
     constexpr double epsilon = 1e-9;
 
     if (scale == QLatin1String("Celsius")) {
@@ -39,5 +39,5 @@ bool Converter::isBelowAbsoluteZero(double value, const QString& scale) {
     if (scale == QLatin1String("Kelvin")) {
         return value < ABSOLUTE_ZERO_KELVIN - epsilon;
     }
-    return false; // Неизвестная шкала — не считаем значение некорректным
+    return false; // Неизвестная шкала
 }

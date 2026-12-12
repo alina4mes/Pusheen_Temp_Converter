@@ -11,14 +11,13 @@
 struct ClothingItem {
     QString id;
     QString name;
-    QString nameEn;
     QString category;
-    double minTemp = 0.0;   // Нижняя граница подходящей температуры (°C)
-    double maxTemp = 0.0;   // Верхняя граница подходящей температуры (°C)
+    double minTemp = 0.0;
+    double maxTemp = 0.0;
     QString imagePath;
-    QString slot;           // head, body, legs, accessory, feet
+    QString slot;
     QString description;
-    QPixmap pixmap;         // Загруженное изображение предмета
+    QPixmap pixmap;
 
     /// Подходит ли предмет для заданной температуры в °C
     bool isSuitableForTemp(double celsius) const {
