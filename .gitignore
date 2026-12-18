@@ -1,1 +1,4 @@
-build/
+cmake-build-*/
+AppIcon.iconset/
+.DS_Store
+*.zip

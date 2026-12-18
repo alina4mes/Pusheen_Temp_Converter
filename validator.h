@@ -36,17 +36,6 @@ public:
      *        для заданного статуса (для статусов без ошибки — пустая строка).
      */
     static QString errorMessage(Status status, const QString& scale);
-
-    /**
-     * @brief Проверяет строку как числовое значение температуры.
-     * @param text       Введённый текст поля.
-     * @param[out] value Распарсенное число (если ввод корректен).
-     * @param[in] scale  Шкала ("Celsius" / "Fahrenheit" / "Kelvin") для
-     *                   проверки на абсолютный ноль.
-     * @return true, если значение допустимо; иначе false.
-     */
-    static bool validateTemperature(const QString& text, double& value,
-                                    const QString& scale);
 };
 
 #endif // VALIDATOR_H

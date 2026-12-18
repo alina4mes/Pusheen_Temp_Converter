@@ -50,8 +50,3 @@ QString Validator::errorMessage(Status status, const QString& scale) {
         return QString(); // Ошибки нет
     }
 }
-
-bool Validator::validateTemperature(const QString& text, double& value,
-                                    const QString& scale) {
-    return checkTemperature(text, value, scale) == Status::Valid;
-}

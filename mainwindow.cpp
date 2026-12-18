@@ -237,7 +237,7 @@ void MainWindow::showInputError(QLineEdit* edit, Validator::Status status,
     if (message.isEmpty()) return; // Пустое поле / корректный ввод — не ошибка
 
     // Подсвечиваем поле розовым предупреждением и показываем текст ошибки
-    // в описании под котом (в стиле Pusheen-темы)
+    // в описании под котом
     edit->setStyleSheet(
         "QLineEdit { "
         "  color: #2C2C2E; "
